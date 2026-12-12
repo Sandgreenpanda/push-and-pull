@@ -67,6 +67,7 @@ func _process(delta):
 	
 	if velocity.length() > 0:
 		# TEST
+		# THIS IS ALSO A TEST
 		if interacting:
 			velocity = how_i_got_stuck_an_autobiography
 		else:
