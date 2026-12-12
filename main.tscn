@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://3lhaiwda4yvb"]
+
+[ext_resource type="Texture2D" uid="uid://bci6whh88ryvd" path="res://textures/background.png" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://bbj5a3tjb8b56" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cbdduuygd0fj1" path="res://tile.tscn" id="3_h2yge"]
+
+[node name="Main" type="Control" unique_id=1307184852]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=1484728382]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_0xm2m")
+
+[node name="tile" parent="." unique_id=331528634 instance=ExtResource("3_h2yge")]
+
+[node name="Area2D" parent="." unique_id=1389956565 instance=ExtResource("1_ig7tw")]
