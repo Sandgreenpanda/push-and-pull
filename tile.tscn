@@ -21,13 +21,13 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vx4y2"]
 size = Vector2(64, 64)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1717913145]
+[node name="RigidBody2D" type="RigidBody2D" unique_id=2009181718]
 script = ExtResource("1_vx4y2")
 
-[node name="tile" type="AnimatedSprite2D" parent="." unique_id=1869672239]
+[node name="tile" type="AnimatedSprite2D" parent="." unique_id=1215032887]
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_n3f48")
 animation = &"Default"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1903423226]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1417504932]
 shape = SubResource("RectangleShape2D_vx4y2")

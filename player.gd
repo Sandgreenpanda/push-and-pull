@@ -1,12 +1,10 @@
-extends Area2D
-
-signal push
+extends CharacterBody2D
 
 @export var speed = 2  # How fast the player will move (pixels/sec).
 var screen_size # Size of the game window.
 var dir = 0
 var truepos = Vector2(540, 360)
-var velocity = Vector2.ZERO # The player's movement vector.
+var player_velocity = Vector2.ZERO # The player's movement vector.
 var interacting = false
 var interacting_body = null
 var prev_vel = Vector2.ZERO
@@ -45,36 +43,36 @@ func _process(delta):
 		interacting = false
 		#how_i_got_stuck_an_autobiography = Vector2.ZERO
 
-	prev_vel = velocity
-	velocity = Vector2.ZERO # The player's movement vector.
+	prev_vel = player_velocity
+	player_velocity = Vector2.ZERO # The player's movement vector.
 	
 
 	
 	if Input.is_action_pressed("move_right"):
 		dir = 1
-		velocity.x += 1
+		player_velocity.x += 1
 	if Input.is_action_pressed("move_left"):
 		dir = 2
-		velocity.x -= 1
+		player_velocity.x -= 1
 	if Input.is_action_pressed("move_down"):
 		dir = 3
-		velocity.y += 1
+		player_velocity.y += 1
 	if Input.is_action_pressed("move_up"):
 		dir = 4
-		velocity.y -= 1
+		player_velocity.y -= 1
 	
 	
 	
-	if velocity.length() > 0:
+	if player_velocity.length() > 0:
 		# TEST
 		# THIS IS ALSO A TEST
 		if interacting:
-			velocity = how_i_got_stuck_an_autobiography
+			player_velocity = how_i_got_stuck_an_autobiography
 		else:
-			velocity = velocity.normalized() * speed
+			player_velocity = player_velocity.normalized() * speed
 		
 		if prev_vel.length() == 0:
-				how_i_got_stuck_an_autobiography = velocity
+				how_i_got_stuck_an_autobiography = player_velocity
 	
 		# Basicly if we only have one set animation block where all options
 		# Are mutualy exculsive, then diagonal animations will work
@@ -91,7 +89,7 @@ func _process(delta):
 		
 	
 		
-	truepos += velocity
+	truepos += player_velocity
 	truepos = truepos.clamp(Vector2.ZERO, screen_size)
 	position = truepos.snapped(Vector2(4, 4))
 	

@@ -1,4 +1,4 @@
-extends CharacterBody2D
+extends RigidBody2D
 
 var speed = 200
 var screen_size # Size of the game window.
@@ -19,4 +19,19 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
 	pass
+	
+func move(vector) -> bool:
+	
+	var pos_before = truepos
+	
+	truepos += vector
+	truepos = truepos.clamp(Vector2.ZERO, screen_size)
+	
+	position = truepos.snapped(Vector2(4, 4))
+	
+	if pos_before == truepos:
+		return false
+	else:
+		return true

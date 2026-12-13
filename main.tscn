@@ -22,6 +22,10 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_0xm2m")
 
-[node name="tile" parent="." unique_id=331528634 instance=ExtResource("3_h2yge")]
+[node name="RigidBody2D" parent="." unique_id=2009181718 instance=ExtResource("3_h2yge")]
+scale = Vector2(4, 4)
+gravity_scale = 0.0
 
 [node name="Area2D" parent="." unique_id=1389956565 instance=ExtResource("1_ig7tw")]
+position = Vector2(0, 0)
+speed = null

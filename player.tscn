@@ -43,7 +43,7 @@ region = Rect2(48, 0, 15, 16)
 atlas = ExtResource("1_4flbx")
 region = Rect2(48, 16, 15, 16)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_t7plo"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_272bh"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -101,21 +101,19 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vw27"]
 size = Vector2(44, 56)
 
-[node name="Area2D" type="Area2D" unique_id=1389956565]
-position = Vector2(-2, 0)
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=67633670]
 script = ExtResource("2_onrkg")
-metadata/_edit_group_ = true
 
-[node name="player" type="AnimatedSprite2D" parent="." unique_id=1489922591]
+[node name="player" type="AnimatedSprite2D" parent="." unique_id=1488013285]
 texture_filter = 1
 position = Vector2(2, 0)
 scale = Vector2(4, 4)
-sprite_frames = SubResource("SpriteFrames_t7plo")
+sprite_frames = SubResource("SpriteFrames_272bh")
 animation = &"down"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1652491657]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=714831119]
 position = Vector2(2, 0)
-shape = SubResource("RectangleShape2D_onrkg")
+shape = SubResource("RectangleShape2D_5vw27")
