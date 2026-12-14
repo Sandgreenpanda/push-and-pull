@@ -49,30 +49,28 @@ func _process(delta):
 		
 		# Where colision data is stored
 		var collision = KinematicCollision2D.new()
-
-		var contact = test_move(global_transform, player_velocity, collision)
 		
-		if contact:
+
+
+		while test_move(global_transform, player_velocity, collision):
+			
 			var interacting_body = collision.get_collider()
 			
+			# So the next loop will not run into the same object
+			add_collision_exception_with(interacting_body)
+
+			
 			if interacting_body is RigidBody2D:
-				
-				if dir == 1:
-					tile_velocity = Vector2(speed, 0)
-				elif dir == 2:
-					tile_velocity = Vector2(-speed, 0)
-				elif dir == 3:
-					tile_velocity = Vector2(0, speed)
-				elif dir == 4:
-					tile_velocity = Vector2(0, -speed)
-					
-					
-				if !interacting_body.be_moved((-1) * collision.get_normal().normalized() * speed):
+
+				# 0 is itteration index
+				if !interacting_body.be_moved(0, (-1) * collision.get_normal().normalized() * speed):
 					# If the body will not move, neither can the player
 					can_move = false
-
-
-
+			collision = KinematicCollision2D.new()
+					
+		# Remove all exceptions for next loop
+		for body in get_collision_exceptions():
+			remove_collision_exception_with(body)
 
 		# Basicly if we only have one set animation block where all options
 		# Are mutualy exculsive, then diagonal animations will work
