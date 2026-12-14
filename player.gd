@@ -52,7 +52,7 @@ func _process(delta):
 		
 
 
-		while test_move(global_transform, player_velocity, collision):
+		while test_move(Transform2D(rotation, scale, skew, truepos), player_velocity, collision):
 			
 			var interacting_body = collision.get_collider()
 			

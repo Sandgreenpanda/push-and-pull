@@ -32,7 +32,7 @@ func be_moved(index, vector) -> bool:
 	
 	var collision = KinematicCollision2D.new()
 	var can_move = true
-	while test_move(global_transform, vector*speed, collision):
+	while test_move(Transform2D(rotation, scale, skew, truepos), vector, collision):
 	 
 		
 
@@ -61,7 +61,7 @@ func be_moved(index, vector) -> bool:
 	if can_move:
 		print("index: " + str(index))
 		#print(vector)
-		truepos += vector*speed
+		truepos += vector
 		truepos = truepos.clamp(indent, screen_size)
 
 	
