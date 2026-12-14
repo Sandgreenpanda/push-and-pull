@@ -11,8 +11,6 @@ var prev_vel = Vector2.ZERO
 var tile_velocity = 0
 var indent = Vector2(20, 28)
 
-# Kinda funny to set a value that promises to be non zero to zero, but this only affects the initial spawn,
-# it will never be zero again after it is first set
 var how_i_got_stuck_an_autobiography = Vector2.ZERO
 
 
@@ -83,7 +81,7 @@ func _process(delta):
 			truepos += player_velocity
 			truepos = truepos.clamp(indent, screen_size)
 	
-			position = truepos.snapped(Vector2(4, 4))
+			
 	
 			if dir == 0:
 				$player.play("idle")
@@ -98,6 +96,8 @@ func _process(delta):
 				
 	else:
 		$player.play("idle")
+		
+	position = truepos.snapped(Vector2(4, 4))
 				
 		
 	
