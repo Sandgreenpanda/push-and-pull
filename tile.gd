@@ -2,10 +2,11 @@ extends RigidBody2D
 
 var speed = 200
 var screen_size # Size of the game window.
-var indent = Vector2(32, 32)
+var indent = Vector2(32+7*4, 32+7*4+4)
 # Starting pos
 var truepos = Vector2(540, 440)
 var been_processed = false
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -14,7 +15,7 @@ func _ready():
 	
 	speed = player_node.speed
 	
-	screen_size = get_viewport_rect().size - indent
+
 	position = truepos
 
 
@@ -26,13 +27,14 @@ func _process(delta: float) -> void:
 	
 func be_moved(index, vector) -> bool:
 	print(vector)
+	
 	been_processed = true
 	
 	var pos_before = truepos
 	
 	var collision = KinematicCollision2D.new()
 	var can_move = true
-	while test_move(Transform2D(rotation, scale, skew, truepos), vector, collision):
+	while can_move && test_move(Transform2D(rotation, scale, skew, truepos), vector, collision):
 	 
 		
 
@@ -44,11 +46,13 @@ func be_moved(index, vector) -> bool:
 			print("Exists... ")
 
 			
-			if !interacting_body.be_moved(index + 1, (-1) * collision.get_normal().normalized() * speed):
+			if !interacting_body.be_moved(index + 1, (-1) * collision.get_normal().normalized() * 4):
 				print("o no ja ve are blocking!")
 				# Variabel can be safely unset after recursive step
 				
 				# If the interacting body will not move, neither can this body
+				can_move = false
+		elif interacting_body is TileMapLayer:
 				can_move = false
 		collision = KinematicCollision2D.new()
 	
@@ -62,7 +66,7 @@ func be_moved(index, vector) -> bool:
 		print("index: " + str(index))
 		#print(vector)
 		truepos += vector
-		truepos = truepos.clamp(indent, screen_size)
+		truepos = truepos
 
 	
 	position = truepos.snapped(Vector2(4, 4))
